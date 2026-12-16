@@ -1,5 +1,8 @@
 # UT4 AI Toolkit
 
+> **New here? Read [START-HERE.md](START-HERE.md)**: from zero to your first generated arena in about 15 minutes,
+> no coding needed.
+>
 > **Download:** the [latest release](../../releases/latest) has the whole toolkit as one ZIP (a new one is published
 > with every update), or clone the repository.
 >
@@ -26,6 +29,10 @@ The [test report](docs/verification.md) explains what ran. No packaged UT4 level
 
 ## Quick start on Windows
 
+**New to coding agents?** Follow [START-HERE.md](START-HERE.md): install Python and Claude Code, open this folder
+and type `/start` (`$start` in Codex). The agent checks your setup and builds your first arena with you.
+`python tools/start.py` runs the same check without an agent.
+
 Use Python 3.12 from the repository root. Generation and layout checks run without Unreal Tournament. The optional first-person trial needs OpenGL 3.3.
 
 ```powershell
@@ -40,7 +47,7 @@ For data tools without the preview, install requirements.txt. Copy config.exampl
 
 ## From prompt to level
 
-Open this folder in your coding agent. Claude Code uses `/map-gen` and `/map-atlas`. Codex uses `$map-gen` and `$map-atlas`. The prompts are instructions for an agent working on the Python source. There is no separate AI service or API key in the generator.
+Open this folder in your coding agent. Claude Code uses `/start`, `/map-gen` and `/map-atlas`. Codex uses `$start`, `$map-gen` and `$map-atlas`. The prompts are instructions for an agent working on the Python source. There is no separate AI service or API key in the generator.
 
 > /map-gen Build a sci-fi duel map for UT4. Suspend a reactor above an open crossing, connect two high routes with four ramps and give six starts a reason to risk the central floor. Check each start against every pickup, then show me the layout.
 

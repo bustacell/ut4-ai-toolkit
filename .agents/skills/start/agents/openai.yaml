@@ -1,0 +1,4 @@
+interface:
+  display_name: "UT4 Getting Started"
+  short_description: "Set up the toolkit and build a first arena"
+  default_prompt: "Use $start to check my setup and build my first UT4 arena."

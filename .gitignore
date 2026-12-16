@@ -22,3 +22,4 @@ __pycache__/
 *.t3d
 *.obj
 .env
+config.json.bak
