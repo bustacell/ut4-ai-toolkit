@@ -1,0 +1,4 @@
+interface:
+  display_name: "UT4 Map Atlas"
+  short_description: "Read UT4 navigation, floors and item placements"
+  default_prompt: "Use $map-atlas to visualize a local UT4 map and inspect its routes."

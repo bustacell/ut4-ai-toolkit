@@ -1,0 +1,3 @@
+-r requirements.txt
+moderngl>=5.10
+pygame-ce>=2.5

@@ -1,0 +1,4 @@
+interface:
+  display_name: "UT4 Map Generation"
+  short_description: "Design, build and test original UT4 arenas"
+  default_prompt: "Use $map-gen to design a new UT4 arena and verify it with local bots."
