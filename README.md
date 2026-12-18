@@ -81,6 +81,23 @@ python tools/atlas/verify_gallery.py
 
 Open output/atlas/index.html. Select Explore 3D for an interactive view. The [atlas notes](docs/atlas.md) describe height bands, custom packages, map orientation and two different sources of path data.
 
+## Characters and maps to Blender (glTF)
+
+`tools\unrealizer.py` exports characters (with skeleton and every animation) and whole maps of your own UT4 install
+to glTF, which Blender and most 3D programs open. It runs [Unrealizer](https://github.com/urpackage-org/Unrealizer), a
+separate GPL-3.0 program by other authors that is not part of this toolkit: download its Windows `.zip` from its
+releases page, unpack it anywhere and set `"unrealizer"` in `config.json` to the path of `unrealizer.exe`.
+
+```
+python tools\unrealizer.py check
+python tools\unrealizer.py list characters
+python tools\unrealizer.py character malcolm_3p --preview
+python tools\unrealizer.py map DM-Lea --preview
+```
+
+Files go to `output\unrealizer\`; `--preview` also renders a still with Blender (`"blender"` in `config.json`). The
+exports are made from the game's own assets: keep them for your own projects, never commit or publish them.
+
 ## Development
 
 Run `python -m unittest -v`. The stock integration test skips itself if the pak is unavailable, the preview test if moderngl is not installed. See [CONTRIBUTING.md](CONTRIBUTING.md) for the privacy hook.

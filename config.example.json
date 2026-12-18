@@ -2,5 +2,7 @@
   "player": "YourNick",
   "ut4Root": "E:/Games/UT4/UnrealTournament",
   "editorRoot": "E:/Games/UnrealTournamentEditor",
-  "privateTerms": []
+  "privateTerms": [],
+  "unrealizer": "C:\\Tools\\unrealizer\\unrealizer.exe",
+  "blender": "C:\\Program Files\\Blender Foundation\\Blender\\blender.exe"
 }
