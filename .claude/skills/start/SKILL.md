@@ -12,15 +12,21 @@ what each command does before you run it. No jargon without a one-line explanati
 
 In two or three sentences: this toolkit lets an AI agent build new arenas for Unreal Tournament pre-alpha ("UT4")
 from a description, walk them in a small 3D preview, and draw floor plans of the stock maps. The map generator and
-the preview need no game at all; the atlas reads your own UT4 install. Be honest that importing a generated map into
-the UT4 editor is experimental (docs/verification.md).
+the preview need no game at all; the atlas reads your own UT4 install. Building a generated map in
+the UT4 editor needs their own editor and works, but packing it for other players is untested (docs/verification.md).
 
 ## 2. Check the computer
 
 Run `python tools/start.py` and read its output to the person in plain words.
 
-- `python` not found, or the Microsoft Store opens: Python is missing. Offer `winget install Python.Python.3.12`
-  (ask first), then tell them to close and reopen the terminal or the agent so the new PATH applies.
+- `python` not found, or the Microsoft Store opens: Python is missing. Install it for them; they should not have to
+  type anything. Say what it is and that it is free, ask once for Python and the packages together, then run
+  `winget install -e --id Python.Python.3.12 --source winget --scope user --accept-package-agreements --accept-source-agreements`
+  (only for this Windows user, no admin rights; the two last options accept the package's terms, so say that too).
+  This session does not see the new PATH yet. Don't make them restart now: use the full path
+  `%LOCALAPPDATA%\Programs\Python\Python312\python.exe` wherever a guide says `python`, and say at the end that plain
+  `python` works once they reopen the agent. If winget is missing or fails, open https://www.python.org/downloads/ with
+  them and have them tick "Add python.exe to PATH" in the installer.
 - Missing packages: ask, then run the `python -m pip install -r ...` line the check printed. If pip fails on
   `moderngl` or `pygame-ce`, the walk-through is optional: continue without it.
 - `[found]` folder: show the path and ask whether it is right, then run the `--game` / `--editor` line it printed.

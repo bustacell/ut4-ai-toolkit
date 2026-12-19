@@ -16,13 +16,13 @@ class Routes:
         if self.report['issues']:
             raise ValueError(self.report['issues'])
         self.spawns=[a for a in actors if a['kind']=='spawn']
-        self.items=[a for a in actors if a['kind']=='pickup']
+        self.items=[a for a in actors if a['kind'] in ('pickup','flag')]
         self.starts=[self.node(a) for a in self.spawns]
         self.goals=[self.node(a) for a in self.items]
 
     def node(self,actor):
         x,y,z=actor['loc']
-        floor=z-(120 if actor['kind']=='spawn' else 80)
+        floor=z-dict(spawn=120,pickup=80,flag=0)[actor['kind']]
         xy=min(self.walk,key=lambda xy:(xy[0]-x)**2+(xy[1]-y)**2)
         return (*xy,min(self.walk[xy],key=lambda k:abs(k-floor)))
 

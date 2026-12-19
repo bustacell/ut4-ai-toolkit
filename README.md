@@ -7,8 +7,8 @@
 > with every update), or clone the repository.
 >
 > **Status: early public preview.** The UT4 sister of the UT99 and UT2004 AI Toolkits, built with AI coding agents.
-> Expect rough edges: the map generator writes UE4 actor text and a standalone trial, but an import into the UT4
-> editor and a bot match in the game are not verified yet (see [docs/verification.md](docs/verification.md)).
+> Expect rough edges: building a generated map in the UT4 editor, baked light and a bot match inside the editor are
+> tested on one PC; cooking a map into a pak for other players is not (see [docs/verification.md](docs/verification.md)).
 >
 > **No game content is included.** You need your own copy of Unreal Tournament (the 2014-2017 pre-alpha, "UT4") and
 > its matching editor. Maps are read from *your* install at run time and never redistributed. Unreal Tournament is
@@ -21,7 +21,7 @@ Make a new arena from Python, explore its layout in first person, or turn the st
 
 | Module | What works | Limits |
 | --- | --- | --- |
-| Map generation | Generate original UE4 actor text, layout JSON, clearance charts and route reports | Editor import, cooking and UT4 gameplay remain unverified (Windows Smart App Control blocks the engine on the test machine, see the [test report](docs/verification.md)) |
+| Map generation | Generate original DM and CTF arenas as UE4 actor text with layout checks, then import them, bake the light and build navigation in the UT4 editor | Import, baked light and a bot CTF match inside the editor are tested. Cooking a pak is not. Windows Smart App Control blocks the editor, see the [test report](docs/verification.md) |
 | Layout trial | Walk the same design with a standalone OpenGL renderer | Approximate walking, custom visuals and markers. No combat or Unreal physics |
 | Map atlas | 32 local maps, 95 PNG/SVG pairs, WebGL 3D site export, `UTLevelSummary` metadata, lifts, Flag Run objectives, and native bot link data on the tested install | Baked bot surfaces omit architectural detail |
 
@@ -29,7 +29,7 @@ The [test report](docs/verification.md) explains what ran. No packaged UT4 level
 
 ## Quick start on Windows
 
-**New to coding agents?** Follow [START-HERE.md](START-HERE.md): install Python and Claude Code, open this folder
+**New to coding agents?** Follow [START-HERE.md](START-HERE.md): install Claude Code, open this folder
 and type `/start` (`$start` in Codex). The agent checks your setup and builds your first arena with you.
 `python tools/start.py` runs the same check without an agent.
 

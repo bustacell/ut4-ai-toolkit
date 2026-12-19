@@ -26,6 +26,26 @@ def check(actors, preview=None, grid=None):
     # Per-cell vertical intervals allow a bridge and its underpass to coexist.
     cells = {}
     for a in actors:
+        if a['kind']=='brush':
+            # a vertical line through a convex body enters at the highest lower face and leaves at the lowest upper one
+            lo,hi = np.full(X.shape,-np.inf),np.full(X.shape,np.inf)
+            near = np.ones(X.shape,bool)
+            inside = np.ones(X.shape,bool)
+            for verts,*_ in a['faces']:
+                p,q,r = (np.array(v,float) for v in verts[:3])
+                n = np.cross(q-p,r-p)
+                n /= np.linalg.norm(n)
+                side = (X-p[0])*n[0]+(Y-p[1])*n[1]
+                if abs(n[2])<1e-6:
+                    inside &= side<=.05
+                    near &= side<=RADIUS
+                elif n[2]>0:
+                    hi = np.minimum(hi,p[2]-side/n[2])
+                else:
+                    lo = np.maximum(lo,p[2]-side/n[2])
+            for iy,ix in np.argwhere(near&(hi>lo+.5)):
+                cells.setdefault((int(ix),int(iy)),[]).append((float(lo[iy,ix]),float(hi[iy,ix]),inside[iy,ix]))
+            continue
         if a['kind']!='mesh' or not a['solid']:
             continue
         x,y,z = a['loc']
@@ -74,13 +94,22 @@ def check(actors, preview=None, grid=None):
                             q.append(target)
     if not counts:
         raise ValueError('No walkable surfaces')
-    main=counts.index(max(counts))
+    # the floor with the most player starts counts, not the largest area: a closed hall has a bigger roof
+    votes=[0]*len(counts)
+    for m in actors:
+        if m['kind']=='spawn':
+            x,y,z=m['loc']
+            i,j=int(np.argmin(abs(xx-x))),int(np.argmin(abs(yy-y)))
+            for k in walk.get((i,j),()):
+                if abs(k-z+120)<30:
+                    votes[labels[i,j,k]]+=1
+    main=max(range(len(counts)),key=lambda n:(votes[n],counts[n]))
     if grid is not None:
         for (i,j,z),label in labels.items():
             if label==main:
                 grid.setdefault((int(xx[i]),int(yy[j])),set()).add(z)
     issues=[]
-    marks=[a for a in actors if a['kind'] in ('spawn','pickup')]
+    marks=[a for a in actors if a['kind'] in ('spawn','pickup','flag')]
     if len([m for m in marks if m['kind']=='spawn'])<2:
         issues.append('At least two starts required for a duel')
     if preview:
@@ -95,7 +124,7 @@ def check(actors, preview=None, grid=None):
     for a in marks:
         x,y,z=a['loc']
         i,j=int(np.argmin(abs(xx-x))),int(np.argmin(abs(yy-y)))
-        target=z-(120 if a['kind']=='spawn' else 80)
+        target=z-dict(spawn=120,pickup=80,flag=0)[a['kind']]
         found=any(abs(k-target)<30 and labels[i,j,k]==main for k in walk.get((i,j),()))
         if not found:
             issues.append(f"{a['kind']} disconnected at {x},{y},{z}")

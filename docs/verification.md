@@ -12,7 +12,9 @@ The standalone renderer opened a 1280 × 720 OpenGL window and presented twelve 
 
 ## Engine status
 
-On the test machine neither the game client nor the editor starts. Windows Code Integrity events 3033/3077 name the policy `{0283ac0f-fff1-49ae-ada1-8a933130cad6}`, which is **Smart App Control** (Windows 11; `HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy` `VerifiedAndReputablePolicyState` = 1 means on). It refuses unsigned DLLs without cloud reputation. Epic never signed the UT4 engine DLLs, so the client stops at `UE4-SSL-Win64-Shipping.dll` or `UE4-HTTP-Win64-Shipping.dll` (the process stays alive without a window) and the editor at `PxPvdSDKPROFILE_x64.dll`. A re-check on another day gave the same result. This is a machine policy, not a toolkit bug: the files are intact and a wrapper, copy or launcher cannot get past it.
+**With Smart App Control off (2026-12-19, UE 4.15 editor):** an original 183-piece CTF arena was generated, imported, lit and saved. Lightmass finished all 851 mappings with 0 unbuilt objects, and the level check reported no layout issues. In play-in-editor CTF with 8 bots, red and blue left their bases, used ramps and galleries, fought on every level and picked up flags. No capture was observed in the short test, the standalone -game mode was not run (it waits at the licence dialog), and nothing was cooked into a pak.
+
+**With Smart App Control on** neither the game client nor the editor starts. Windows Code Integrity events 3033/3077 name the policy `{0283ac0f-fff1-49ae-ada1-8a933130cad6}`, which is **Smart App Control** (Windows 11; `HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy` `VerifiedAndReputablePolicyState` = 1 means on). It refuses unsigned DLLs without cloud reputation. Epic never signed the UT4 engine DLLs, so the client stops at `UE4-SSL-Win64-Shipping.dll` or `UE4-HTTP-Win64-Shipping.dll` (the process stays alive without a window) and the editor at `PxPvdSDKPROFILE_x64.dll`. A re-check on another day gave the same result. This is a machine policy, not a toolkit bug: the files are intact and a wrapper, copy or launcher cannot get past it.
 
 Ways forward, all the machine owner's call: run the engine steps on a PC where Smart App Control is off (on Windows 11 it is switched off under Windows Security > App & browser control > Smart App Control; depending on the Windows build it cannot be switched back on without a reset), or run the UT4 Linux build on a Linux PC. No policy changes were made by the toolkit. Check the state with:
 
@@ -21,7 +23,7 @@ Ways forward, all the machine owner's call: run the engine steps on a PC where S
 Get-WinEvent -LogName 'Microsoft-Windows-CodeIntegrity/Operational' -MaxEvents 20 | Where-Object Id -eq 3077 | Select-Object TimeCreated, Message
 ```
 
-There is no verified Unreal import, saved level, cooked package or UT bot match. The Python preview dependencies (moderngl, pygame-ce from PyPI) load fine under Smart App Control; a hand-copied `pydeps` folder did not.
+There is no verified cooked package. The Python preview dependencies (moderngl, pygame-ce from PyPI) load fine under Smart App Control; a hand-copied `pydeps` folder did not.
 
 ## Stock atlas
 
